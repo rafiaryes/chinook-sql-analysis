@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.superpowers/
+data/raw/*.sqlite
+data/processed/*.duckdb
+data/processed/*.duckdb.wal
