@@ -70,3 +70,10 @@ def test_notebook_setup_resolves_db_and_enforces_read_only() -> None:
             check=False,
         )
         assert proc.returncode == 0, proc.stderr or proc.stdout
+
+
+def test_q2a_requires_descending_sort_for_chart_1() -> None:
+    nb = json.loads(NB_PATH.read_text(encoding="utf-8"))
+    by_id = {c["id"]: "".join(c["source"]) for c in nb["cells"]}
+    assert "ORDER BY total_revenue DESC" in by_id["cell-04"]
+    assert 'q2a_country["total_revenue"].is_monotonic_decreasing' in by_id["cell-07"]
