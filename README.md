@@ -111,19 +111,20 @@ chinook-sql-analysis/
 
 ## Key Findings & Business Recommendations
 
-> *Note: Complete the analysis in `notebooks/01_chinook_sql_joins.ipynb` first, then replace the placeholders below with your verified results.*
-
 ### Summary Metrics (2021 – 2025)
-- **Total Revenue:** `[Fill after completing analysis]`
-- **Customers / Invoices / Line Items:** `[Fill after completing analysis]`
-- **Top Country by Revenue:** `[Fill after completing analysis]`
-- **Catalog Purchased vs. Never Purchased:** `[Fill after completing analysis]`
+- **Total Revenue:** `$2,328.60`
+- **Customers / Invoices / Line Items:** `59` customers (`24` countries) / `412` invoices / `2,240` line items
+- **Top Country by Revenue:** USA (`$523.06`, `22.46%` of total revenue)
+- **Catalog Purchased vs. Never Purchased:** `1,984` tracks (`56.64%`) purchased / `1,519` tracks (`43.36%`) never purchased
 
 ### Key Insights
-1. `[Fill after completing analysis]`
-2. `[Fill after completing analysis]`
-3. `[Fill after completing analysis]`
+1. **Geographic Concentration vs. Per-Customer Spend:** The USA led total revenue (`$523.06`, `13` customers), followed by Canada (`$303.96`, `8`), France (`$195.10`), Brazil (`$190.10`), and Germany (`$156.48`). Highest average spend per customer occurred in Chile (`$46.62`), Ireland (`$45.62`), and Hungary (`$45.62`), though each represents only `1` customer (small sample size).
+2. **Steady Annual Revenue:** Full-year revenue stayed tightly bounded between `$449.46` and `$481.45` across `2021–2025`, peaking in full-year `2022` (`$481.45`). The slight dip in `2025` (`$450.58`, `80` invoices vs. `83` in `2021–2024`) reflects the dataset ending on `2025-12-22`.
+3. **Large Unsold Catalog Share:** Nearly half of the `3,503` catalog items (`1,519` tracks, `43.36%`) were never purchased once, even though `100%` of the `59` customers made at least one purchase (`0` customers without invoices).
+4. **Mixed Media Catalog & Ties:** The top 8 revenue-generating items tied at `$3.98` (each sold twice) and consisted of `$1.99` TV episodes rather than `$0.99` music tracks—highlighting why inspecting `Track` contents matters before labeling items as "songs."
+5. **SQL `JOIN` Integrity Takeaways:** Summing `i.Total` after joining `Invoice` (`412` rows) to `InvoiceLine` (`2,240` rows) inflated revenue nearly 9× to `$20,848.62` (fan-out) versus the true `$2,328.60`. Grouping by `TrackId, Name` avoids merging `246` duplicate track titles, and `RANK()` in Q8 returned `26` rows across `24` countries due to a 3-way tie for #1 in the United Kingdom.
 
 ### Business Recommendations
-- `[Fill after completing analysis]`
-- `[Fill after completing analysis]`
+- **Activate or Audit the Unsold Catalog (`43.36%`):** Run targeted bundles, curated discovery promotions, or discounted sampling on the `1,519` never-purchased tracks, and review licensing value for persistently unsold items.
+- **Grow Customer Count in High-Spend Secondary Markets:** Total revenue closely tracks customer headcount (USA & Canada lead). Pilot acquisition campaigns in markets with strong per-customer spend—such as the Czech Republic (`2` customers, `$45.12` avg)—while accounting for small sample sizes.
+- **Report Music and TV Episodes Separately:** Separate `$0.99` audio tracks from `$1.99` TV episodes in dashboards and promotions so higher-priced video items do not skew track-level rankings.
